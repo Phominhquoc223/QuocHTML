@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghi Chú Cá Nhân - Keepnote Sông Suối & Hoa Lá</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* =========================================================
+           1. NATURE THEMES (Suối Rừng Xanh, Hoàng Hôn Hoa Sen, Đêm Trăng)
+           ========================================================= */
+        :root {
+            --sky-top: #7dd3fc;
+            --sky-mid: #bae6fd;
+            --sky-bot: #fef08a;
+            --mountain-1: #0d9488;
+            --mountain-2: #0f766e;
+            --water-1: rgba(6, 182, 212, 0.85);
+            --water-2: rgba(14, 116, 144, 0.92);
+            --water-3: rgba(20, 184, 166, 0.78);
+            --glass-bg: rgba(255, 255, 255, 0.78);
+            --glass-strong: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --text-main: #1e293b;
+            --text-sub: #475569;
+            --nav-active: #feefc3;
+            --nav-active-text: #78350f;
+            --accent-sun: radial-gradient(circle, #fef08a 0%, #fbbf24 55%, rgba(251, 191, 36, 0) 72%);
+        }
+
+        body.theme-lotus {
+            --sky-top: #c084fc;
+            --sky-mid: #f9a8d4;
+            --sky-bot: #fde68a;
+            --mountain-1: #7e22ce;
+            --mountain-2: #581c87;
+            --water-1: rgba(217, 70, 239, 0.45);
+            --water-2: rgba(126, 34, 206, 0.78);
+            --water-3: rgba(244, 114, 182, 0.65);
+            --glass-bg: rgba(255, 248, 252, 0.8);
+            --glass-strong: rgba(255, 248, 252, 0.92);
+            --glass-border: rgba(255, 255, 255, 0.75);
+            --text-main: #3b0764;
+            --text-sub: #6b21a8;
+            --nav-active: #fbcfe8;
+            --nav-active-text: #831843;
+            --accent-sun: radial-gradient(circle, #fef08a 0%, #fb7185 55%, rgba(251, 113, 133, 0) 74%);
+        }
+
+        body.theme-night {
+            --sky-top: #0f172a;
+            --sky-mid: #1e1b4b;
+            --sky-bot: #312e81;
+            --mountain-1: #1e293b;
+            --mountain-2: #0f172a;
+            --water-1: rgba(56, 189, 248, 0.35);
+            --water-2: rgba(15, 23, 42, 0.92);
+            --water-3: rgba(99, 102, 241, 0.45);
+            --glass-bg: rgba(30, 41, 59, 0.76);
+            --glass-strong: rgba(15, 23, 42, 0.88);
+            --glass-border: rgba(148, 163, 184, 0.35);
+            --text-main: #f1f5f9;
+            --text-sub: #cbd5e1;
+            --nav-active: rgba(251, 191, 36, 0.25);
+            --nav-active-text: #fde68a;
+            --accent-sun: radial-gradient(circle, #f8fafc 0%, #bae6fd 45%, rgba(186, 230, 253, 0) 72%);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', 'Inter', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text-main);
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bot) 100%);
+            overflow-x: hidden;
+            transition: background 0.7s ease, color 0.35s ease;
+        }
+
+        /* Scenic fixed background */
+        .scenic-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .celestial {
+            position: absolute;
+            top: 8%;
+            right: 10%;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: var(--accent-sun);
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+
+        .mountains {
+            position: absolute;
+            bottom: 120px;
+            left: 0;
+            width: 100%;
+            height: 220px;
+        }
+
+        .river-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 185px;
+            overflow: hidden;
+        }
+
+        .wave-svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+        }
+
+        .wave-back { animation: waveMove 18s linear infinite; fill: var(--water-1); }
+        .wave-mid { animation: waveMove 12s linear infinite reverse; fill: var(--water-3); }
+        .wave-front { animation: waveMove 9s linear infinite; fill: var(--water-2); }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Falling Petals */
+        .petal {
+            position: fixed;
+            top: -30px;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.85;
+            pointer-events: none;
+            z-index: 0;
+            animation: petalFall linear infinite;
+        }
+
+        @keyframes petalFall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(108vh) translateX(120px) rotate(540deg); opacity: 0; }
+        }
+
+        .foliage-left, .foliage-right {
+            position: fixed;
+            bottom: 0;
+            font-size: 2.8rem;
+            opacity: 0.78;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+        }
+        .foliage-left { left: -8px; }
+        .foliage-right { right: -8px; transform: scaleX(-1); }
+
+        .lotus-float {
+            position: fixed;
+            bottom: 16px;
+            font-size: 2.1rem;
+            pointer-events: none;
+            z-index: 0;
+            animation: bobbing 4s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+        }
+
+        @keyframes bobbing {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .glass-header {
+            background: var(--glass-strong);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            width: 260px;
+            transition: width 0.25s ease, transform 0.25s ease;
+        }
+        .sidebar-nav.collapsed {
+            width: 72px;
+        }
+        .sidebar-nav.collapsed .nav-label {
+            display: none;
+        }
+        .sidebar-nav.collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+            border-radius: 9999px;
+            width: 48px;
+            height: 48px;
+            margin-left: 12px;
+        }
+
+        .nav-item.active {
+            background: var(--nav-active);
+            color: var(--nav-active-text);
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        /* Note Card & Drag-Drop */
+        .note-card {
+            transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+            cursor: grab;
+        }
+        .note-card:active { cursor: grabbing; }
+        .note-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+        }
+        .note-card.dragging {
+            opacity: 0.4;
+            transform: scale(0.96);
+            border: 2px dashed #0ea5e9;
+        }
+        .drop-zone-active {
+            background: rgba(14, 165, 233, 0.15);
+            border: 2px dashed rgba(14, 165, 233, 0.75);
+            border-radius: 1.5rem;
+        }
+
+        /* List View layout */
+        .notes-list-mode {
+            display: flex !important;
+            flex-direction: column;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            gap: 0.9rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(14, 165, 233, 0.5); border-radius: 9999px; }
+    </style>
+</head>
+<body class="theme-forest">
+
+    <!-- ==================== SCENIC BACKGROUND ==================== -->
+    <div class="scenic-bg" aria-hidden="true">
+        <div class="celestial"></div>
+        <svg class="mountains" viewBox="0 0 1440 240" preserveAspectRatio="none">
+            <path fill="var(--mountain-1)" fill-opacity="0.55" d="M0,180 L180,75 L360,150 L580,45 L820,145 L1040,60 L1280,140 L1440,85 L1440,240 L0,240 Z"></path>
+            <path fill="var(--mountain-2)" fill-opacity="0.7" d="M0,210 L140,120 L310,185 L510,95 L740,190 L980,115 L1220,185 L1440,130 L1440,240 L0,240 Z"></path>
+        </svg>
+        <div class="river-container">
+            <svg class="wave-svg wave-back" viewBox="0 0 2880 180" preserveAspectRatio="none">
+                <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 C1680,120 1920,0 2160,60 C2400,120 2640,0 2880,60 L2880,180 L0,180 Z"></path>
+            </svg>
+            <svg class="wave-svg wave-mid" viewBox="0 0 2880 180" preserveAspectRatio="none">
+                <path d="M0,90 C280,30 440,140 720,90 C1000,30 1160,140 1440,90 C1720,30 1880,140 2160,90 C2440,30 2600,140 2880,90 L2880,180 L0,180 Z"></path>
+            </svg>
+            <svg class="wave-svg wave-front" viewBox="0 0 2880 180" preserveAspectRatio="none">
+                <path d="M0,120 C220,85 500,155 720,120 C940,85 1220,155 1440,120 C1660,85 1940,155 2160,120 C2380,85 2660,155 2880,120 L2880,180 L0,180 Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div id="petalsContainer" aria-hidden="true"></div>
+    <div class="foliage-left hidden sm:block" aria-hidden="true">🌿🍃</div>
+    <div class="foliage-right hidden sm:block" aria-hidden="true">🌿🍃</div>
+    <div class="lotus-float" style="left: 10%; animation-delay: 0s;" aria-hidden="true">🪷</div>
+    <div class="lotus-float" style="left: 46%; bottom: 10px; animation-delay: 1.5s;" aria-hidden="true">🪷</div>
+    <div class="lotus-float" style="right: 14%; bottom: 22px; animation-delay: 0.8s;" aria-hidden="true">🌸</div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden items-center gap-2.5 px-4 py-3 rounded-2xl glass font-semibold text-sm shadow-2xl">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+        <span id="toastMsg">Thông báo</span>
+    </div>
+
+    <!-- ==================== GOOGLE KEEP HEADER ==================== -->
+    <header class="fixed top-0 left-0 right-0 h-16 glass-header z-40 px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-4 shadow-sm">
+        <!-- Left: Hamburger & Lightbulb Logo -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <button onclick="toggleSidebar()" class="w-10 h-10 rounded-full hover:bg-black/10 flex items-center justify-center transition" title="Trình đơn chính">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+            <div class="flex items-center gap-2 cursor-pointer" onclick="switchView('notes')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-400 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-regular fa-lightbulb text-xl"></i>
+                </div>
+                <span class="text-lg sm:text-xl font-bold tracking-tight hidden sm:inline bg-gradient-to-r from-teal-700 via-emerald-600 to-amber-600 bg-clip-text text-transparent">
+                    Ghi Chú Cá Nhân
+                </span>
+            </div>
+        </div>
+
+        <!-- Center: Large Google Keep Search Bar -->
+        <div class="flex-1 max-w-2xl mx-1 sm:mx-4">
+            <div class="relative flex items-center">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 opacity-60 text-sm"></i>
+                <input id="searchInput" type="text" placeholder="Tìm kiếm tiêu đề, nội dung, tag, mã Redmine..."
+                    class="w-full h-11 pl-11 pr-10 rounded-xl bg-black/5 focus:bg-white focus:text-slate-800 focus:shadow-md focus:outline-none text-sm sm:text-base transition placeholder-current opacity-90">
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 w-7 h-7 rounded-full hover:bg-black/10 flex items-center justify-center" title="Xóa tìm kiếm">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: Refresh, View Mode, Scene Theme, Gmail Avatar -->
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <button onclick="refreshApp()" class="w-9 h-9 rounded-full hover:bg-black/10 flex items-center justify-center transition" title="Làm mới">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <button id="viewModeBtn" onclick="toggleViewMode()" class="w-9 h-9 rounded-full hover:bg-black/10 flex items-center justify-center transition" title="Chuyển đổi Lưới / Danh sách">
+                <i class="fa-solid fa-grip"></i>
+            </button>
+            <button onclick="cycleTheme()" id="themeCycleBtn" class="w-9 h-9 rounded-full hover:bg-black/10 flex items-center justify-center transition text-lg" title="Đổi cảnh nền sông suối hoa lá">
+                🌲
+            </button>
+            <!-- User Avatar -->
+            <div id="userArea" class="relative ml-1"></div>
+        </div>
+    </header>
+
+    <!-- ==================== LAYOUT WRAPPER ==================== -->
+    <div class="flex pt-16 min-h-screen relative z-10">
+
+        <!-- LEFT SIDEBAR (5 Google Keep Sections + Labels) -->
+        <aside id="sidebar" class="sidebar-nav fixed lg:sticky top-16 left-0 h-[calc(100vh-4rem)] z-30 glass lg:bg-transparent lg:backdrop-blur-none lg:border-0 lg:shadow-none py-3 overflow-y-auto -translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <nav class="space-y-1 pr-2">
+                <button onclick="switchView('notes')" data-nav="notes" class="nav-item active w-full flex items-center gap-5 pl-6 pr-4 py-3 rounded-r-full text-sm font-semibold hover:bg-white/40 transition">
+                    <i class="fa-regular fa-lightbulb text-lg w-6 text-center"></i>
+                    <span class="nav-label">Ghi chú</span>
+                </button>
+                <button onclick="switchView('reminders')" data-nav="reminders" class="nav-item w-full flex items-center gap-5 pl-6 pr-4 py-3 rounded-r-full text-sm font-semibold hover:bg-white/40 transition">
+                    <i class="fa-regular fa-bell text-lg w-6 text-center"></i>
+                    <span class="nav-label">Lời nhắc</span>
+                </button>
+
+                <!-- Dynamic Labels Quick List -->
+                <div id="sidebarLabelsList" class="space-y-1"></div>
+
+                <button onclick="openEditLabelsModal()" data-nav="labels" class="nav-item w-full flex items-center gap-5 pl-6 pr-4 py-3 rounded-r-full text-sm font-semibold hover:bg-white/40 transition">
+                    <i class="fa-solid fa-pen text-base w-6 text-center"></i>
+                    <span class="nav-label">Chỉnh sửa nhãn</span>
+                </button>
+                <button onclick="switchView('archive')" data-nav="archive" class="nav-item w-full flex items-center gap-5 pl-6 pr-4 py-3 rounded-r-full text-sm font-semibold hover:bg-white/40 transition">
+                    <i class="fa-solid fa-box-archive text-base w-6 text-center"></i>
+                    <span class="nav-label">Lưu trữ</span>
+                </button>
+                <button onclick="switchView('trash')" data-nav="trash" class="nav-item w-full flex items-center gap-5 pl-6 pr-4 py-3 rounded-r-full text-sm font-semibold hover:bg-white/40 transition">
+                    <i class="fa-regular fa-trash-can text-base w-6 text-center"></i>
+                    <span class="nav-label">Thùng rác</span>
+                </button>
+            </nav>
+
+            <div class="nav-label px-6 pt-4 pb-2 text-xs opacity-65 font-medium">
+                Ghi Chú Cá Nhân • Keepnote<br>
+                <span class="text-[11px]">Lưu tự động trên LocalStorage</span>
+            </div>
+        </aside>
+
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-black/30 z-20 hidden lg:hidden"></div>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="flex-1 px-3 sm:px-6 lg:px-8 pt-6 pb-36 min-w-0">
+
+            <!-- Current View Banner (for Reminders, Label filter, Archive, Trash) -->
+            <div id="viewBanner" class="hidden max-w-5xl mx-auto mb-5 glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+                    <span id="viewBannerIcon"></span>
+                    <span id="viewBannerTitle"></span>
+                </div>
+                <button id="emptyTrashBtn" onclick="emptyTrash()" class="hidden px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-bold hover:bg-rose-600 transition">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Dọn sạch thùng rác
+                </button>
+            </div>
+
+            <!-- Google Keep Quick Create Bar -->
+            <section id="quickCreateSection" class="max-w-2xl mx-auto mb-8">
+                <div id="quickCreateCard" class="glass rounded-2xl shadow-lg transition-all duration-200 overflow-hidden">
+                    <!-- Collapsed View -->
+                    <div id="quickCollapsed" class="flex items-center justify-between px-4 py-3 cursor-text" onclick="expandQuickCreate()">
+                        <span class="text-sm sm:text-base font-semibold opacity-75">Ghi chú...</span>
+                        <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                            <button type="button" onclick="expandQuickCreate('task')" class="w-9 h-9 rounded-full hover:bg-black/10 flex items-center justify-center transition" title="Danh sách mới (Checklist/Task)">
+                                <i class="fa-regular fa-square-check text-lg"></i>
+                            </button>
+                            <button type="button" onclick="expandQuickCreate('color')" class="w-9 h-9 rounded-full hover:bg-black/10 flex items-center justify-center transition" title="Đổi màu nền thẻ">
+                                <i class="fa-solid fa-palette text-lg"></i>
+                            </button>
+                            <label class="w-9 h-9 rounded-full hover:bg-black/10 flex items-center justify-center transition cursor-pointer" title="Thêm hình ảnh">
+                                <i class="fa-regular fa-image text-lg"></i>
+                                <input type="file" accept="image/*" class="hidden" onchange="expandAndUploadImage(event)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Expanded Form -->
+                    <div id="quickExpanded" class="hidden p-4 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <input id="newTitle" type="text" placeholder="Tiêu đề"
+                                class="flex-1 bg-transparent text-base sm:text-lg font-bold focus:outline-none placeholder-current placeholder:opacity-50">
+                            <button id="newPinBtn" type="button" onclick="toggleNewPin()" class="w-9 h-9 rounded-full hover:bg-black/10 flex items-center justify-center transition" title="Ghim ghi chú">
+                                <i class="fa-solid fa-thumbtack"></i>
+                            </button>
+                        </div>
+
+                        <textarea id="newContent" rows="2" placeholder="Tạo ghi chú..."
+                            class="w-full bg-transparent text-sm sm:text-base focus:outline-none resize-none placeholder-current placeholder:opacity-50"></textarea>
+
+                        <!-- Image Preview -->
+                        <div id="newImagePreviewWrap" class="hidden relative rounded-xl overflow-hidden max-h-60 border border-white/60">
+                            <img id="newImagePreview" src="" alt="Preview" class="w-full h-full object-cover max-h-60">
+                            <button type="button" onclick="removeNewImage()" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-rose-500 flex items-center justify-center">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- Tasks Builder -->
+                        <div id="newTasksWrap" class="hidden bg-black/5 rounded-xl p-3 space-y-2">
+                            <div class="flex items-center justify-between text-xs font-bold">
+                                <span><i class="fa-solid fa-list-check text-teal-600 mr-1"></i> Checklist / Tasks</span>
+                                <button type="button" onclick="addNewTaskRow()" class="text-teal-700 hover:underline">+ Thêm việc</button>
+                            </div>
+                            <div id="newTasksList" class="space-y-1.5"></div>
+                        </div>
+
+                        <!-- Redmine Builder -->
+                        <div id="newRedmineWrap" class="hidden bg-rose-500/10 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <input id="newRedmineId" type="text" placeholder="Mã Redmine (vd: #1024)"
+                                class="px-3 py-1.5 rounded-lg bg-white/85 text-xs text-slate-800 border border-rose-200 focus:outline-none">
+                            <select id="newRedmineStatus" class="px-3 py-1.5 rounded-lg bg-white/85 text-xs text-slate-800 border border-rose-200 focus:outline-none">
+                                <option value="New">New</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                            <input id="newRedmineUrl" type="url" placeholder="Link Redmine (tùy chọn)"
+                                class="px-3 py-1.5 rounded-lg bg-white/85 text-xs text-slate-800 border border-rose-200 focus:outline-none">
+                        </div>
+
+                        <!-- Reminder Builder -->
+                        <div id="newReminderWrap" class="hidden bg-amber-500/15 rounded-xl p-3 flex flex-wrap items-center gap-2">
+                            <i class="fa-regular fa-bell text-amber-600"></i>
+                            <span class="text-xs font-bold">Đặt lời nhắc:</span>
+                            <input id="newReminderInput" type="datetime-local"
+                                class="px-3 py-1.5 rounded-lg bg-white/90 text-xs text-slate-800 border border-amber-300 focus:outline-none">
+                        </div>
+
+                        <!-- Tags Builder -->
+                        <div id="newTagWrap" class="hidden bg-pink-500/10 rounded-xl p-3 space-y-2">
+                            <div class="text-xs font-bold">Gắn nhãn cho ghi chú:</div>
+                            <div id="newTagChoices" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Collaborators Builder -->
+                        <div id="newCollabWrap" class="hidden bg-sky-500/10 rounded-xl p-3 space-y-2">
+                            <div class="flex gap-2">
+                                <input id="newCollabInput" type="email" placeholder="Thêm Gmail cộng tác viên..."
+                                    class="flex-1 px-3 py-1.5 rounded-lg bg-white/90 text-xs text-slate-800 border border-sky-200 focus:outline-none">
+                                <button type="button" onclick="addNewCollab()" class="px-3 py-1.5 rounded-lg bg-sky-500 text-white text-xs font-bold">Thêm</button>
+                            </div>
+                            <div id="newCollabChips" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Color Picker -->
+                        <div id="newColorWrap" class="hidden bg-black/5 rounded-xl p-2.5 flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold opacity-75">Màu nền:</span>
+                            <div id="newColorPicker" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Toolbar Bottom -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10">
+                            <div class="flex flex-wrap items-center gap-0.5 sm:gap-1">
+                                <button type="button" onclick="toggleSection('newTasksWrap', true)" class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center" title="Thêm checklist/task">
+                                    <i class="fa-regular fa-square-check text-sm"></i>
+                                </button>
+                                <button type="button" onclick="toggleSection('newRedmineWrap')" class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center text-rose-600" title="Gắn mã Redmine">
+                                    <i class="fa-solid fa-bug text-sm"></i>
+                                </button>
+                                <button type="button" onclick="toggleSection('newReminderWrap')" class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center text-amber-600" title="Đặt lời nhắc">
+                                    <i class="fa-regular fa-bell text-sm"></i>
+                                </button>
+                                <button type="button" onclick="toggleSection('newCollabWrap')" class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center text-sky-600" title="Thêm cộng tác viên">
+                                    <i class="fa-solid fa-user-plus text-sm"></i>
+                                </button>
+                                <button type="button" onclick="toggleSection('newColorWrap')" class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center text-emerald-600" title="Đổi màu nền">
+                                    <i class="fa-solid fa-palette text-sm"></i>
+                                </button>
+                                <label class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center text-purple-600 cursor-pointer" title="Thêm hình ảnh">
+                                    <i class="fa-regular fa-image text-sm"></i>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleNewImageUpload(event)">
+                                </button>
+                                <button type="button" onclick="toggleSection('newTagWrap')" class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center text-pink-600" title="Gắn nhãn/tag">
+                                    <i class="fa-solid fa-tag text-sm"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="resetAndCollapseQuickCreate()" class="px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-black/10 transition">Đóng</button>
+                                <button type="button" onclick="saveNewNote()" class="px-5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold shadow hover:opacity-95 transition">Lưu</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NOTES CONTAINER -->
+            <div class="max-w-6xl mx-auto space-y-8">
+                <!-- Pinned Section -->
+                <section id="pinnedSection">
+                    <div class="text-[11px] font-bold uppercase tracking-widest opacity-75 mb-3 px-2 flex items-center gap-2">
+                        <span>ĐÃ GHIM</span>
+                        <span id="pinnedCount" class="px-2 py-0.5 rounded-full bg-white/50 text-[10px]">0</span>
+                    </div>
+                    <div id="pinnedGrid"
+                        ondragover="handleZoneDragOver(event)"
+                        ondragleave="handleZoneDragLeave(event)"
+                        ondrop="handleZoneDrop(event, true)"
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 min-h-[40px] p-1 rounded-2xl transition-colors"></div>
+                </section>
+
+                <!-- Other (Unpinned) Section -->
+                <section id="unpinnedSection">
+                    <div id="unpinnedHeader" class="text-[11px] font-bold uppercase tracking-widest opacity-75 mb-3 px-2 flex items-center gap-2">
+                        <span>KHÁC</span>
+                        <span id="unpinnedCount" class="px-2 py-0.5 rounded-full bg-white/50 text-[10px]">0</span>
+                    </div>
+                    <div id="unpinnedGrid"
+                        ondragover="handleZoneDragOver(event)"
+                        ondragleave="handleZoneDragLeave(event)"
+                        ondrop="handleZoneDrop(event, false)"
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 min-h-[60px] p-1 rounded-2xl transition-colors"></div>
+                </section>
+
+                <!-- Empty State (Exactly like Google Keep screenshot) -->
+                <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center opacity-80">
+                    <i id="emptyStateIcon" class="fa-regular fa-lightbulb text-8xl opacity-30 mb-5"></i>
+                    <p id="emptyStateText" class="text-lg sm:text-xl font-semibold opacity-70">
+                        Bản ghi chú mà bạn thêm sẽ xuất hiện tại đây
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL: AUTH (GMAIL) ==================== -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
+        <div class="bg-white text-slate-800 rounded-3xl w-full max-w-md p-6 shadow-2xl relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-300 to-orange-400 text-white text-2xl flex items-center justify-center shadow-lg mb-2">
+                    <i class="fa-regular fa-lightbulb"></i>
+                </div>
+                <h3 class="text-xl font-bold">Ghi Chú Cá Nhân</h3>
+                <p class="text-xs text-slate-500">Đăng nhập / Đăng ký bằng @gmail.com</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-2xl mb-4">
+                <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-sm font-bold bg-white shadow text-teal-700 transition">Đăng nhập</button>
+                <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-sm font-bold text-slate-500 transition">Đăng ký</button>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+                <div id="authNameGroup" class="hidden">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Tên hiển thị</label>
+                    <input id="authName" type="text" placeholder="Vd: Minh Nguyễn" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Gmail (@gmail.com)</label>
+                    <input id="authEmail" type="email" required placeholder="ban@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Mật khẩu</label>
+                    <input id="authPassword" type="password" required placeholder="Nhập mật khẩu..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400">
+                </div>
+                <p id="authError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl"></p>
+                <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-sm shadow">Đăng nhập</button>
+            </form>
+            <div class="mt-4 pt-3 border-t border-slate-200 text-center">
+                <button onclick="quickDemoLogin()" class="w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold transition">
+                    <i class="fa-solid fa-bolt mr-1"></i> Dùng thử nhanh (demo.suoi@gmail.com)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: EDIT LABELS ==================== -->
+    <div id="editLabelsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
+        <div class="bg-white text-slate-800 rounded-3xl w-full max-w-sm p-5 shadow-2xl">
+            <h3 class="text-base font-bold mb-3"><i class="fa-solid fa-tags text-pink-500 mr-1.5"></i> Chỉnh sửa nhãn</h3>
+            <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200">
+                <input id="createLabelInput" type="text" placeholder="Tạo nhãn mới..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
+                <button onclick="createNewLabel()" class="px-3.5 py-2 rounded-xl bg-pink-500 text-white text-xs font-bold hover:bg-pink-600">Thêm</button>
+            </div>
+            <div id="manageLabelsList" class="space-y-2 max-h-60 overflow-y-auto mb-4"></div>
+            <div class="flex justify-end">
+                <button onclick="closeEditLabelsModal()" class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">Xong</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: EDIT NOTE ==================== -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4 overflow-y-auto">
+        <div id="editModalCard" class="rounded-3xl w-full max-w-2xl p-5 sm:p-6 shadow-2xl border border-white/70 text-slate-800 relative my-8">
+            <button onclick="closeEditModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="space-y-4">
+                <input id="editTitle" type="text" placeholder="Tiêu đề" class="w-full bg-transparent text-xl font-bold pr-10 focus:outline-none">
+                <textarea id="editContent" rows="3" placeholder="Nội dung ghi chú..." class="w-full bg-transparent text-sm sm:text-base focus:outline-none resize-none"></textarea>
+
+                <div id="editImageWrap" class="hidden relative rounded-2xl overflow-hidden max-h-64">
+                    <img id="editImagePreview" src="" alt="Note image" class="w-full h-full object-cover max-h-64 cursor-zoom-in" onclick="openLightbox(this.src)">
+                    <button type="button" onclick="removeEditImage()" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-rose-500 flex items-center justify-center">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Tasks -->
+                <div class="bg-white/60 rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span><i class="fa-solid fa-list-check text-teal-600 mr-1"></i> Checklist / Tasks</span>
+                        <button type="button" onclick="addEditTask()" class="text-teal-700 hover:underline">+ Thêm việc</button>
+                    </div>
+                    <div id="editTasksList" class="space-y-1.5"></div>
+                </div>
+
+                <!-- Redmine & Reminder -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-white/60 rounded-2xl p-3 space-y-2">
+                        <div class="text-xs font-bold text-rose-700"><i class="fa-solid fa-bug mr-1"></i> Redmine</div>
+                        <div class="flex gap-2">
+                            <input id="editRedmineId" type="text" placeholder="#1234" class="w-24 px-2.5 py-1.5 rounded-lg bg-white text-xs border border-slate-200">
+                            <select id="editRedmineStatus" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white text-xs border border-slate-200">
+                                <option value="New">New</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                        <input id="editRedmineUrl" type="url" placeholder="Link Redmine..." class="w-full px-2.5 py-1.5 rounded-lg bg-white text-xs border border-slate-200">
+                    </div>
+                    <div class="bg-white/60 rounded-2xl p-3 space-y-2">
+                        <div class="text-xs font-bold text-amber-700"><i class="fa-regular fa-bell mr-1"></i> Lời nhắc</div>
+                        <input id="editReminder" type="datetime-local" class="w-full px-2.5 py-1.5 rounded-lg bg-white text-xs border border-slate-200">
+                        <button type="button" onclick="document.getElementById('editReminder').value=''" class="text-[11px] font-bold text-rose-500 hover:underline">Xóa lời nhắc</button>
+                    </div>
+                </div>
+
+                <!-- Tags -->
+                <div class="bg-white/60 rounded-2xl p-3">
+                    <div class="text-xs font-bold mb-2"><i class="fa-solid fa-tags text-pink-500 mr-1"></i> Nhãn</div>
+                    <div id="editTagChoices" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Collaborators -->
+                <div class="bg-white/60 rounded-2xl p-3 space-y-2">
+                    <div class="flex gap-2">
+                        <input id="editCollabInput" type="email" placeholder="Thêm Gmail cộng tác viên..." class="flex-1 px-3 py-1.5 rounded-lg bg-white text-xs border border-slate-200">
+                        <button type="button" onclick="addEditCollab()" class="px-3 py-1.5 rounded-lg bg-sky-500 text-white text-xs font-bold">Thêm</button>
+                    </div>
+                    <div id="editCollabChips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Colors & Image -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10">
+                    <div id="editColorPicker" class="flex flex-wrap gap-1.5"></div>
+                    <label class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-xs font-bold text-purple-700 cursor-pointer shadow-sm">
+                        <i class="fa-regular fa-image mr-1"></i> Đổi ảnh
+                        <input type="file" accept="image/*" class="hidden" onchange="handleEditImageUpload(event)">
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <button type="button" onclick="trashNoteFromModal()" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 hover:text-white text-rose-700 text-xs font-bold transition">
+                        <i class="fa-regular fa-trash-can mr-1"></i> Chuyển vào thùng rác
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-black/10 text-xs font-bold">Đóng</button>
+                        <button type="button" onclick="saveEditNote()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold shadow">Lưu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/85 p-4 cursor-zoom-out" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="Full image" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain">
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================
+           1. CONSTANTS & STATE
+           ========================================================= */
+        const KEYS = {
+            USERS: 'gk_users_v2',
+            CURRENT_USER: 'gk_current_user_v2',
+            NOTES: 'gk_notes_v2',
+            TAGS: 'gk_tags_v2',
+            THEME: 'gk_theme_v2',
+            VIEW_MODE: 'gk_view_mode_v2'
+        };
+
+        const THEMES = [
+            { id: 'forest', icon: '🌲', name: 'Suối Rừng Xanh' },
+            { id: 'lotus', icon: '🪷', name: 'Hoàng Hôn Hoa Sen' },
+            { id: 'night', icon: '🌙', name: 'Đêm Trăng Sông Bạc' }
+        ];
+
+        const NOTE_COLORS = [
+            { id: 'glass', label: 'Kính mờ', bg: 'rgba(255,255,255,0.84)' },
+            { id: 'mint', label: 'Xanh suối', bg: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' },
+            { id: 'sky', label: 'Bầu trời', bg: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)' },
+            { id: 'lotus', label: 'Hồng sen', bg: 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)' },
+            { id: 'sun', label: 'Nắng vàng', bg: 'linear-gradient(135deg, #fef9c3 0%, #fde68a 100%)' },
+            { id: 'lavender', label: 'Oải hương', bg: 'linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%)' },
+            { id: 'peach', label: 'Đào tiên', bg: 'linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)' }
+        ];
+
+        const AVATAR_COLORS = ['#0ea5e9', '#10b981', '#f43f5e', '#8b5cf6', '#f59e0b', '#ec4899', '#14b8a6'];
+
+        let users = [];
+        let currentUser = null;
+        let notes = [];
+        let tags = [];
+        let activeView = 'notes'; // 'notes' | 'reminders' | 'archive' | 'trash' | 'label:TAGNAME'
+        let viewMode = 'grid'; // 'grid' | 'list'
+        let themeIndex = 0;
+        let authMode = 'login';
+        let draggedNoteId = null;
+
+        let newDraft = { pinned: false, color: NOTE_COLORS[0].bg, image: '', tasks: [], tags: [], collaborators: [] };
+        let editingNoteId = null;
+        let editDraft = null;
+
+        /* =========================================================
+           2. INIT & SEED DATA
+           ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            spawnPetals();
+            loadData();
+            applyTheme();
+            applyViewMode();
+            renderUserArea();
+            renderSidebarLabels();
+            renderColorPickers();
+            renderNotes();
+            setupSearch();
+        });
+
+        function spawnPetals() {
+            const c = document.getElementById('petalsContainer');
+            const colors = ['#fbcfe8', '#f9a8d4', '#fde68a', '#bbf7d0', '#ffffff'];
+            for (let i = 0; i < 16; i++) {
+                const p = document.createElement('div');
+                p.className = 'petal';
+                const size = 10 + Math.random() * 14;
+                p.style.width = `${size}px`;
+                p.style.height = `${size * 0.75}px`;
+                p.style.left = `${Math.random() * 100}vw`;
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.animationDuration = `${9 + Math.random() * 10}s`;
+                p.style.animationDelay = `${Math.random() * 10}s`;
+                c.appendChild(p);
+            }
+        }
+
+        function loadData() {
+            try { users = JSON.parse(localStorage.getItem(KEYS.USERS)) || []; } catch { users = []; }
+            if (users.length === 0) {
+                users = [{ name: 'Demo Suối Xanh', email: 'demo.suoi@gmail.com', password: '123', color: '#0d9488' }];
+                localStorage.setItem(KEYS.USERS, JSON.stringify(users));
+            }
+            try { currentUser = JSON.parse(localStorage.getItem(KEYS.CURRENT_USER)); } catch { currentUser = null; }
+            try { tags = JSON.parse(localStorage.getItem(KEYS.TAGS)) || []; } catch { tags = []; }
+            if (tags.length === 0) {
+                tags = ['Công việc', 'Cá nhân', 'Redmine', 'Du lịch', 'Ý tưởng'];
+                localStorage.setItem(KEYS.TAGS, JSON.stringify(tags));
+            }
+            try { notes = JSON.parse(localStorage.getItem(KEYS.NOTES)) || []; } catch { notes = []; }
+            if (notes.length === 0) {
+                notes = getSeedNotes();
+                saveNotes();
+            }
+            const savedTheme = localStorage.getItem(KEYS.THEME) || 'forest';
+            themeIndex = Math.max(0, THEMES.findIndex(t => t.id === savedTheme));
+            viewMode = localStorage.getItem(KEYS.VIEW_MODE) || 'grid';
+        }
+
+        function getSeedNotes() {
+            const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 16);
+            return [
+                {
+                    id: 'seed-1',
+                    title: 'Triển khai tính năng Suối Rừng v2',
+                    content: 'Hoàn thiện bố cục Google Keep và kiểm tra lưu trữ localStorage trước buổi demo.',
+                    pinned: true,
+                    archived: false,
+                    trashed: false,
+                    reminder: tomorrow,
+                    color: NOTE_COLORS[1].bg,
+                    image: '',
+                    tasks: [
+                        { id: 't1', text: 'Thiết kế Sidebar 5 mục chuẩn Google Keep', done: true },
+                        { id: 't2', text: 'Thêm kéo thả Drag & Drop giữa các khu vực', done: true },
+                        { id: 't3', text: 'Kiểm tra chế độ Lưới & Danh sách', done: false }
+                    ],
+                    redmine: { id: '#4521', status: 'In Progress', url: 'https://www.redmine.org/' },
+                    tags: ['Công việc', 'Redmine'],
+                    collaborators: ['minh.tran@gmail.com', 'lan.hoa@gmail.com'],
+                    author: 'demo.suoi@gmail.com',
+                    updatedAt: Date.now()
+                },
+                {
+                    id: 'seed-2',
+                    title: 'Dã ngoại suối nước cuối tuần',
+                    content: 'Chuẩn bị lều, trái cây, bình nước và máy ảnh chụp hoàng hôn bên hồ sen.',
+                    pinned: true,
+                    archived: false,
+                    trashed: false,
+                    reminder: tomorrow,
+                    color: NOTE_COLORS[3].bg,
+                    image: '',
+                    tasks: [
+                        { id: 't4', text: 'Đặt xe 7 chỗ', done: true },
+                        { id: 't5', text: 'Mua đồ ăn nhẹ', done: false }
+                    ],
+                    redmine: null,
+                    tags: ['Du lịch', 'Cá nhân'],
+                    collaborators: ['an.nguyen@gmail.com'],
+                    author: 'demo.suoi@gmail.com',
+                    updatedAt: Date.now() - 10000
+                },
+                {
+                    id: 'seed-3',
+                    title: 'Sửa lỗi thông báo Redmine',
+                    content: 'Kiểm tra lại API gửi email khi ticket chuyển sang trạng thái Resolved.',
+                    pinned: false,
+                    archived: false,
+                    trashed: false,
+                    reminder: '',
+                    color: NOTE_COLORS[4].bg,
+                    image: '',
+                    tasks: [
+                        { id: 't6', text: 'Tái hiện bug trên staging', done: true },
+                        { id: 't7', text: 'Cập nhật template email', done: false }
+                    ],
+                    redmine: { id: '#4890', status: 'New', url: 'https://www.redmine.org/' },
+                    tags: ['Redmine', 'Công việc'],
+                    collaborators: ['dev.lead@gmail.com'],
+                    author: 'demo.suoi@gmail.com',
+                    updatedAt: Date.now() - 20000
+                },
+                {
+                    id: 'seed-4',
+                    title: 'Ghi chú ý tưởng trang trí bàn làm việc',
+                    content: 'Thêm chậu trầu bà thủy sinh, đèn ánh vàng ấm và bảng ghi chú màu pastel.',
+                    pinned: false,
+                    archived: false,
+                    trashed: false,
+                    reminder: '',
+                    color: NOTE_COLORS[5].bg,
+                    image: '',
+                    tasks: [],
+                    redmine: null,
+                    tags: ['Ý tưởng', 'Cá nhân'],
+                    collaborators: [],
+                    author: 'demo.suoi@gmail.com',
+                    updatedAt: Date.now() - 30000
+                }
+            ];
+        }
+
+        function saveNotes() {
+            try { localStorage.setItem(KEYS.NOTES, JSON.stringify(notes)); }
+            catch { showToast('Bộ nhớ đầy! Hãy giảm dung lượng ảnh.', 'error'); }
+        }
+
+        /* =========================================================
+           3. HEADER, SIDEBAR & THEME
+           ========================================================= */
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebarBackdrop');
+            if (window.innerWidth < 1024) {
+                sb.classList.toggle('-translate-x-full');
+                bd.classList.toggle('hidden');
+            } else {
+                sb.classList.toggle('collapsed');
+            }
+        }
+
+        function closeMobileSidebar() {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebarBackdrop').classList.add('hidden');
+        }
+
+        function cycleTheme() {
+            themeIndex = (themeIndex + 1) % THEMES.length;
+            applyTheme();
+            showToast(`Đã đổi cảnh nền: ${THEMES[themeIndex].name}`);
+        }
+
+        function applyTheme() {
+            const t = THEMES[themeIndex];
+            document.body.className = `theme-${t.id}`;
+            document.getElementById('themeCycleBtn').textContent = t.icon;
+            document.getElementById('themeCycleBtn').title = `Cảnh nền: ${t.name} (nhấn để đổi)`;
+            localStorage.setItem(KEYS.THEME, t.id);
+        }
+
+        function toggleViewMode() {
+            viewMode = viewMode === 'grid' ? 'list' : 'grid';
+            localStorage.setItem(KEYS.VIEW_MODE, viewMode);
+            applyViewMode();
+        }
+
+        function applyViewMode() {
+            const btn = document.getElementById('viewModeBtn');
+            const pg = document.getElementById('pinnedGrid');
+            const ug = document.getElementById('unpinnedGrid');
+            if (viewMode === 'list') {
+                pg.classList.add('notes-list-mode');
+                ug.classList.add('notes-list-mode');
+                btn.innerHTML = '<i class="fa-solid fa-table-cells-large"></i>';
+                btn.title = 'Chế độ Lưới';
+            } else {
+                pg.classList.remove('notes-list-mode');
+                ug.classList.remove('notes-list-mode');
+                btn.innerHTML = '<i class="fa-solid fa-bars-staggered"></i>';
+                btn.title = 'Chế độ Danh sách';
+            }
+        }
+
+        function refreshApp() {
+            renderSidebarLabels();
+            renderNotes();
+            showToast('Đã làm mới dữ liệu!');
+        }
+
+        function switchView(view) {
+            activeView = view;
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.toggle('active', el.dataset.nav === view);
+            });
+            if (window.innerWidth < 1024) closeMobileSidebar();
+            renderNotes();
+        }
+
+        function renderSidebarLabels() {
+            const wrap = document.getElementById('sidebarLabelsList');
+            wrap.innerHTML = tags.map(t => `
+                <button onclick="switchView('label:${escapeHtml(t)}')" data-nav="label:${escapeHtml(t)}"
+                    class="nav-item ${activeView === 'label:' + t ? 'active' : ''} w-full flex items-center gap-5 pl-6 pr-4 py-2.5 rounded-r-full text-sm font-semibold hover:bg-white/40 transition">
+                    <i class="fa-regular fa-bookmark text-base w-6 text-center text-pink-600"></i>
+                    <span class="nav-label truncate">${escapeHtml(t)}</span>
+                </button>
+            `).join('');
+            renderNewTagChoices();
+        }
+
+        /* =========================================================
+           4. AUTHENTICATION (GMAIL)
+           ========================================================= */
+        function renderUserArea() {
+            const area = document.getElementById('userArea');
+            if (currentUser) {
+                const init = (currentUser.name || currentUser.email)[0].toUpperCase();
+                area.innerHTML = `
+                    <button onclick="logout()" title="${escapeHtml(currentUser.name)} (${escapeHtml(currentUser.email)}) - Nhấn để đăng xuất"
+                        class="w-9 h-9 rounded-full text-white font-bold text-sm shadow-md flex items-center justify-center hover:ring-2 hover:ring-white transition"
+                        style="background:${currentUser.color || '#0d9488'}">${init}</button>
+                `;
+            } else {
+                area.innerHTML = `
+                    <button onclick="openAuthModal()" class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold text-sm shadow flex items-center justify-center hover:bg-teal-700 transition" title="Đăng nhập Gmail">
+                        <i class="fa-solid fa-user"></i>
+                    </button>
+                `;
+            }
+        }
+
+        function openAuthModal() {
+            document.getElementById('authModal').classList.remove('hidden');
+            document.getElementById('authModal').classList.add('flex');
+            document.getElementById('authError').classList.add('hidden');
+        }
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('authModal').classList.remove('flex');
+        }
+        function switchAuthTab(mode) {
+            authMode = mode;
+            document.getElementById('authNameGroup').classList.toggle('hidden', mode !== 'register');
+            document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'Tạo tài khoản Gmail' : 'Đăng nhập';
+            document.getElementById('tabLoginBtn').className = `py-2 rounded-xl text-sm font-bold transition ${mode === 'login' ? 'bg-white shadow text-teal-700' : 'text-slate-500'}`;
+            document.getElementById('tabRegisterBtn').className = `py-2 rounded-xl text-sm font-bold transition ${mode === 'register' ? 'bg-white shadow text-teal-700' : 'text-slate-500'}`;
+        }
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim().toLowerCase();
+            const password = document.getElementById('authPassword').value.trim();
+            const name = document.getElementById('authName').value.trim();
+            const err = document.getElementById('authError');
+            if (!email.endsWith('@gmail.com')) {
+                err.textContent = 'Vui lòng nhập đúng định dạng @gmail.com!';
+                err.classList.remove('hidden');
+                return;
+            }
+            if (authMode === 'register') {
+                if (users.some(u => u.email === email)) {
+                    err.textContent = 'Gmail này đã tồn tại!';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                const u = { name: name || email.split('@')[0], email, password, color: getAvatarColor(email) };
+                users.push(u);
+                localStorage.setItem(KEYS.USERS, JSON.stringify(users));
+                currentUser = u;
+            } else {
+                const found = users.find(u => u.email === email && u.password === password);
+                if (!found) {
+                    err.textContent = 'Sai Gmail hoặc mật khẩu!';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                currentUser = found;
+            }
+            localStorage.setItem(KEYS.CURRENT_USER, JSON.stringify(currentUser));
+            renderUserArea();
+            closeAuthModal();
+            showToast(`Xin chào ${currentUser.name}!`);
+        }
+        function quickDemoLogin() {
+            currentUser = users[0];
+            localStorage.setItem(KEYS.CURRENT_USER, JSON.stringify(currentUser));
+            renderUserArea();
+            closeAuthModal();
+            showToast('Đã đăng nhập tài khoản Demo Suối Xanh!');
+        }
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem(KEYS.CURRENT_USER);
+            renderUserArea();
+            showToast('Đã đăng xuất tài khoản Gmail.');
+        }
+
+        /* =========================================================
+           5. LABELS MANAGEMENT MODAL
+           ========================================================= */
+        function openEditLabelsModal() {
+            renderManageLabelsList();
+            document.getElementById('editLabelsModal').classList.remove('hidden');
+            document.getElementById('editLabelsModal').classList.add('flex');
+        }
+        function closeEditLabelsModal() {
+            document.getElementById('editLabelsModal').classList.add('hidden');
+            document.getElementById('editLabelsModal').classList.remove('flex');
+        }
+        function renderManageLabelsList() {
+            const list = document.getElementById('manageLabelsList');
+            list.innerHTML = tags.map((t, idx) => `
+                <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl">
+                    <i class="fa-solid fa-tag text-pink-500 text-xs"></i>
+                    <input type="text" value="${escapeHtml(t)}" onchange="renameLabel(${idx}, this.value)"
+                        class="flex-1 bg-transparent text-sm font-medium focus:outline-none">
+                    <button onclick="deleteLabel(${idx})" class="text-rose-400 hover:text-rose-600" title="Xóa nhãn">
+                        <i class="fa-regular fa-trash-can text-sm"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+        function createNewLabel() {
+            const inp = document.getElementById('createLabelInput');
+            const val = inp.value.trim();
+            if (!val || tags.includes(val)) return;
+            tags.push(val);
+            localStorage.setItem(KEYS.TAGS, JSON.stringify(tags));
+            inp.value = '';
+            renderManageLabelsList();
+            renderSidebarLabels();
+            showToast(`Đã thêm nhãn #${val}`);
+        }
+        function renameLabel(idx, newName) {
+            const trimmed = newName.trim();
+            if (!trimmed || tags.includes(trimmed)) return renderManageLabelsList();
+            const old = tags[idx];
+            tags[idx] = trimmed;
+            notes.forEach(n => {
+                if (n.tags) n.tags = n.tags.map(tg => tg === old ? trimmed : tg);
+            });
+            localStorage.setItem(KEYS.TAGS, JSON.stringify(tags));
+            saveNotes();
+            renderSidebarLabels();
+            renderNotes();
+        }
+        function deleteLabel(idx) {
+            const removed = tags[idx];
+            tags.splice(idx, 1);
+            notes.forEach(n => { if (n.tags) n.tags = n.tags.filter(tg => tg !== removed); });
+            if (activeView === 'label:' + removed) activeView = 'notes';
+            localStorage.setItem(KEYS.TAGS, JSON.stringify(tags));
+            saveNotes();
+            renderManageLabelsList();
+            renderSidebarLabels();
+            renderNotes();
+        }
+
+        /* =========================================================
+           6. QUICK CREATE NOTE
+           ========================================================= */
+        function expandQuickCreate(focusTool) {
+            document.getElementById('quickCollapsed').classList.add('hidden');
+            document.getElementById('quickExpanded').classList.remove('hidden');
+            if (focusTool === 'task') toggleSection('newTasksWrap', true);
+            if (focusTool === 'color') document.getElementById('newColorWrap').classList.remove('hidden');
+            document.getElementById('newTitle').focus();
+        }
+        function expandAndUploadImage(e) {
+            expandQuickCreate();
+            handleNewImageUpload(e);
+        }
+        function resetAndCollapseQuickCreate() {
+            document.getElementById('newTitle').value = '';
+            document.getElementById('newContent').value = '';
+            document.getElementById('newRedmineId').value = '';
+            document.getElementById('newRedmineUrl').value = '';
+            document.getElementById('newReminderInput').value = '';
+            document.getElementById('newCollabInput').value = '';
+            ['newImagePreviewWrap','newTasksWrap','newRedmineWrap','newReminderWrap','newTagWrap','newCollabWrap','newColorWrap'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            newDraft = { pinned: false, color: NOTE_COLORS[0].bg, image: '', tasks: [], tags: [], collaborators: [] };
+            document.getElementById('newPinBtn').classList.remove('text-amber-500');
+            document.getElementById('quickCreateCard').style.background = '';
+            document.getElementById('newTasksList').innerHTML = '';
+            document.getElementById('newCollabChips').innerHTML = '';
+            renderNewTagChoices();
+            document.getElementById('quickExpanded').classList.add('hidden');
+            document.getElementById('quickCollapsed').classList.remove('hidden');
+        }
+        function toggleNewPin() {
+            newDraft.pinned = !newDraft.pinned;
+            document.getElementById('newPinBtn').classList.toggle('text-amber-500', newDraft.pinned);
+        }
+        function toggleSection(id, ensureTask = false) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+            if (ensureTask && !el.classList.contains('hidden') && newDraft.tasks.length === 0) addNewTaskRow();
+        }
+        function renderColorPickers() {
+            document.getElementById('newColorPicker').innerHTML = NOTE_COLORS.map(c => `
+                <button type="button" onclick="selectNewColor('${c.id}')" title="${c.label}" class="w-6 h-6 rounded-full border-2 border-white shadow hover:scale-110 transition" style="background:${c.bg}"></button>
+            `).join('');
+        }
+        function selectNewColor(id) {
+            const found = NOTE_COLORS.find(c => c.id === id);
+            if (!found) return;
+            newDraft.color = found.bg;
+            document.getElementById('quickCreateCard').style.background = found.bg;
+        }
+        function addNewTaskRow() {
+            newDraft.tasks.push({ id: 'nt-' + Date.now() + Math.random().toString(16).slice(2,5), text: '', done: false });
+            renderNewTasksList();
+        }
+        function renderNewTasksList() {
+            document.getElementById('newTasksList').innerHTML = newDraft.tasks.map((t, idx) => `
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="newDraft.tasks[${idx}].done=this.checked" class="accent-teal-600">
+                    <input type="text" value="${escapeHtml(t.text)}" oninput="newDraft.tasks[${idx}].text=this.value" placeholder="Nội dung task..." class="flex-1 px-2.5 py-1 rounded-lg bg-white/85 text-xs focus:outline-none">
+                    <button type="button" onclick="newDraft.tasks.splice(${idx},1);renderNewTasksList()" class="text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            `).join('');
+        }
+        function handleNewImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                newDraft.image = ev.target.result;
+                document.getElementById('newImagePreview').src = newDraft.image;
+                document.getElementById('newImagePreviewWrap').classList.remove('hidden');
+            };
+            r.readAsDataURL(file);
+        }
+        function removeNewImage() {
+            newDraft.image = '';
+            document.getElementById('newImagePreviewWrap').classList.add('hidden');
+        }
+        function renderNewTagChoices() {
+            const w = document.getElementById('newTagChoices');
+            if (!w) return;
+            w.innerHTML = tags.map(t => `
+                <button type="button" onclick="toggleNewTag('${escapeHtml(t)}')" class="px-2.5 py-1 rounded-full text-xs font-bold transition ${newDraft.tags.includes(t) ? 'bg-pink-500 text-white shadow' : 'bg-white/85 text-slate-700'}">#${escapeHtml(t)}</button>
+            `).join('');
+        }
+        function toggleNewTag(t) {
+            newDraft.tags = newDraft.tags.includes(t) ? newDraft.tags.filter(x => x !== t) : [...newDraft.tags, t];
+            renderNewTagChoices();
+        }
+        function addNewCollab() {
+            const inp = document.getElementById('newCollabInput');
+            const email = inp.value.trim().toLowerCase();
+            if (!email || !email.includes('@')) return showToast('Nhập email hợp lệ!', 'error');
+            if (!newDraft.collaborators.includes(email)) {
+                newDraft.collaborators.push(email);
+                document.getElementById('newCollabChips').innerHTML = newDraft.collaborators.map((em, i) => `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white text-xs font-semibold shadow-sm">
+                        ${escapeHtml(em)} <button type="button" onclick="newDraft.collaborators.splice(${i},1);this.parentElement.remove()" class="text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                `).join('');
+            }
+            inp.value = '';
+        }
+        function saveNewNote() {
+            const title = document.getElementById('newTitle').value.trim();
+            const content = document.getElementById('newContent').value.trim();
+            const redmineId = document.getElementById('newRedmineId').value.trim();
+            const reminder = document.getElementById('newReminderInput').value;
+            const cleanTasks = newDraft.tasks.filter(t => t.text.trim() !== '');
+            if (!title && !content && cleanTasks.length === 0 && !newDraft.image) {
+                return showToast('Hãy nhập nội dung ghi chú!', 'error');
+            }
+            const autoTag = activeView.startsWith('label:') ? activeView.replace('label:', '') : null;
+            const finalTags = [...newDraft.tags];
+            if (autoTag && !finalTags.includes(autoTag)) finalTags.push(autoTag);
+
+            notes.unshift({
+                id: 'note-' + Date.now(),
+                title, content,
+                pinned: newDraft.pinned,
+                archived: false,
+                trashed: false,
+                reminder,
+                color: newDraft.color,
+                image: newDraft.image,
+                tasks: cleanTasks,
+                redmine: redmineId ? { id: redmineId.startsWith('#') ? redmineId : '#' + redmineId, status: document.getElementById('newRedmineStatus').value, url: document.getElementById('newRedmineUrl').value.trim() } : null,
+                tags: finalTags,
+                collaborators: [...newDraft.collaborators],
+                author: currentUser ? currentUser.email : 'khach@gmail.com',
+                updatedAt: Date.now()
+            });
+            saveNotes();
+            renderNotes();
+            resetAndCollapseQuickCreate();
+            showToast('Đã lưu ghi chú mới!');
+        }
+
+        /* =========================================================
+           7. RENDER NOTES BY VIEW & SEARCH
+           ========================================================= */
+        function setupSearch() {
+            const inp = document.getElementById('searchInput');
+            const btn = document.getElementById('clearSearchBtn');
+            inp.addEventListener('input', () => {
+                btn.classList.toggle('hidden', !inp.value);
+                renderNotes();
+            });
+        }
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderNotes();
+        }
+
+        function getViewNotes() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            return notes.filter(n => {
+                if (activeView === 'trash') { if (!n.trashed) return false; }
+                else if (activeView === 'archive') { if (n.trashed || !n.archived) return false; }
+                else if (activeView === 'reminders') { if (n.trashed || n.archived || !n.reminder) return false; }
+                else if (activeView.startsWith('label:')) {
+                    const lbl = activeView.replace('label:', '');
+                    if (n.trashed || n.archived || !(n.tags || []).includes(lbl)) return false;
+                } else {
+                    if (n.trashed || n.archived) return false;
+                }
+                if (!q) return true;
+                const text = [n.title, n.content, n.redmine ? n.redmine.id + ' ' + n.redmine.status : '', (n.tags||[]).join(' '), (n.collaborators||[]).join(' '), (n.tasks||[]).map(t=>t.text).join(' ')].join(' ').toLowerCase();
+                return text.includes(q);
+            });
+        }
+
+        function renderNotes() {
+            const list = getViewNotes();
+            const isTrash = activeView === 'trash';
+            const isArchive = activeView === 'archive';
+            const showQuick = !isTrash && !isArchive;
+
+            document.getElementById('quickCreateSection').classList.toggle('hidden', !showQuick);
+
+            // Banner
+            const banner = document.getElementById('viewBanner');
+            const emptyTrashBtn = document.getElementById('emptyTrashBtn');
+            if (activeView === 'notes') {
+                banner.classList.add('hidden');
+            } else {
+                banner.classList.remove('hidden');
+                emptyTrashBtn.classList.toggle('hidden', !isTrash || list.length === 0);
+                if (isTrash) {
+                    document.getElementById('viewBannerIcon').innerHTML = '<i class="fa-regular fa-trash-can text-rose-500"></i>';
+                    document.getElementById('viewBannerTitle').textContent = 'Thùng rác (có thể khôi phục hoặc xóa vĩnh viễn)';
+                } else if (isArchive) {
+                    document.getElementById('viewBannerIcon').innerHTML = '<i class="fa-solid fa-box-archive text-amber-600"></i>';
+                    document.getElementById('viewBannerTitle').textContent = 'Lưu trữ';
+                } else if (activeView === 'reminders') {
+                    document.getElementById('viewBannerIcon').innerHTML = '<i class="fa-regular fa-bell text-amber-600"></i>';
+                    document.getElementById('viewBannerTitle').textContent = 'Lời nhắc sắp tới';
+                } else if (activeView.startsWith('label:')) {
+                    document.getElementById('viewBannerIcon').innerHTML = '<i class="fa-regular fa-bookmark text-pink-500"></i>';
+                    document.getElementById('viewBannerTitle').textContent = `Nhãn: ${activeView.replace('label:', '')}`;
+                }
+            }
+
+            const pinned = list.filter(n => n.pinned && !isTrash && !isArchive);
+            const unpinned = list.filter(n => !n.pinned || isTrash || isArchive);
+
+            const emptyEl = document.getElementById('emptyState');
+            const pinnedSec = document.getElementById('pinnedSection');
+            const unpinnedSec = document.getElementById('unpinnedSection');
+
+            if (list.length === 0) {
+                pinnedSec.classList.add('hidden');
+                unpinnedSec.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                emptyEl.classList.add('flex');
+                const icon = document.getElementById('emptyStateIcon');
+                const txt = document.getElementById('emptyStateText');
+                if (isTrash) { icon.className = 'fa-regular fa-trash-can text-8xl opacity-30 mb-5'; txt.textContent = 'Không có ghi chú nào trong Thùng rác'; }
+                else if (isArchive) { icon.className = 'fa-solid fa-box-archive text-8xl opacity-30 mb-5'; txt.textContent = 'Các ghi chú đã lưu trữ sẽ xuất hiện tại đây'; }
+                else if (activeView === 'reminders') { icon.className = 'fa-regular fa-bell text-8xl opacity-30 mb-5'; txt.textContent = 'Các ghi chú có lời nhắc sẽ xuất hiện tại đây'; }
+                else { icon.className = 'fa-regular fa-lightbulb text-8xl opacity-30 mb-5'; txt.textContent = 'Bản ghi chú mà bạn thêm sẽ xuất hiện tại đây'; }
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            emptyEl.classList.remove('flex');
+
+            if (pinned.length > 0) {
+                pinnedSec.classList.remove('hidden');
+                document.getElementById('pinnedCount').textContent = pinned.length;
+                document.getElementById('pinnedGrid').innerHTML = pinned.map(createCardHTML).join('');
+            } else {
+                pinnedSec.classList.add('hidden');
+            }
+
+            unpinnedSec.classList.remove('hidden');
+            document.getElementById('unpinnedHeader').classList.toggle('hidden', pinned.length === 0);
+            document.getElementById('unpinnedCount').textContent = unpinned.length;
+            document.getElementById('unpinnedGrid').innerHTML = unpinned.map(createCardHTML).join('');
+        }
+
+        function createCardHTML(n) {
+            const tasks = n.tasks || [];
+            const done = tasks.filter(t => t.done).length;
+            const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+            const rmColor = n.redmine?.status === 'Resolved' ? 'bg-emerald-500 text-white' : (n.redmine?.status === 'In Progress' ? 'bg-amber-500 text-white' : 'bg-rose-500 text-white');
+            const isTrash = activeView === 'trash';
+            const isArchive = activeView === 'archive';
+
+            return `
+                <article class="note-card rounded-2xl p-4 shadow-md border border-white/70 text-slate-800 flex flex-col justify-between gap-2.5"
+                    style="background:${n.color || NOTE_COLORS[0].bg}"
+                    draggable="${!isTrash}"
+                    ondragstart="handleDragStart(event,'${n.id}')"
+                    ondragend="handleDragEnd(event)"
+                    ondragover="event.preventDefault()"
+                    ondrop="handleCardDrop(event,'${n.id}')">
+
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-bold text-base leading-snug cursor-pointer flex-1" onclick="openEditModal('${n.id}')">${n.title ? escapeHtml(n.title) : '<span class="opacity-40 italic">Không tiêu đề</span>'}</h3>
+                        ${!isTrash ? `
+                            <button onclick="togglePin('${n.id}')" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition ${n.pinned ? 'bg-amber-400 text-white shadow' : 'hover:bg-black/10 opacity-70'}" title="${n.pinned ? 'Bỏ ghim' : 'Ghim'}">
+                                <i class="fa-solid fa-thumbtack text-xs"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    ${n.image ? `<div class="rounded-xl overflow-hidden max-h-44"><img src="${n.image}" onclick="openLightbox('${n.image}')" class="w-full h-full object-cover max-h-44 cursor-zoom-in hover:scale-105 transition"></div>` : ''}
+                    ${n.content ? `<p class="text-sm opacity-90 whitespace-pre-line cursor-pointer" onclick="openEditModal('${n.id}')">${escapeHtml(n.content)}</p>` : ''}
+
+                    ${n.redmine?.id ? `
+                        <div class="flex items-center justify-between bg-white/70 px-2.5 py-1.5 rounded-xl text-xs">
+                            <span class="font-bold text-rose-700"><i class="fa-solid fa-bug mr-1"></i>${n.redmine.url ? `<a href="${escapeHtml(n.redmine.url)}" target="_blank" class="hover:underline">${escapeHtml(n.redmine.id)}</a>` : escapeHtml(n.redmine.id)}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${rmColor}">${escapeHtml(n.redmine.status)}</span>
+                        </div>
+                    ` : ''}
+
+                    ${tasks.length ? `
+                        <div class="bg-white/50 rounded-xl p-2.5 space-y-1">
+                            <div class="flex justify-between text-[11px] font-bold opacity-75"><span>Tasks</span><span>${done}/${tasks.length} (${pct}%)</span></div>
+                            <div class="w-full h-1.5 bg-black/10 rounded-full overflow-hidden"><div class="h-full bg-teal-500 transition-all" style="width:${pct}%"></div></div>
+                            ${tasks.map(t => `<label class="flex items-start gap-2 text-xs cursor-pointer"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${n.id}','${t.id}')" class="mt-0.5 accent-teal-600"><span class="${t.done?'line-through opacity-55':''}">${escapeHtml(t.text)}</span></label>`).join('')}
+                        </div>
+                    ` : ''}
+
+                    <div class="flex flex-wrap gap-1.5">
+                        ${n.reminder ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold"><i class="fa-regular fa-clock mr-1"></i>${n.reminder.replace('T',' ')}</span>` : ''}
+                        ${(n.tags||[]).map(t => `<span onclick="switchView('label:${escapeHtml(t)}')" class="cursor-pointer px-2 py-0.5 rounded-full bg-white/75 hover:bg-pink-500 hover:text-white text-[10px] font-bold text-pink-700 transition">#${escapeHtml(t)}</span>`).join('')}
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-black/10">
+                        <div class="flex -space-x-1.5">
+                            ${(n.collaborators||[]).slice(0,4).map(em => `<span title="${escapeHtml(em)}" class="w-6 h-6 rounded-full border-2 border-white text-white text-[9px] font-bold flex items-center justify-center" style="background:${getAvatarColor(em)}">${em[0].toUpperCase()}</span>`).join('')}
+                        </div>
+                        <div class="flex items-center gap-0.5">
+                            ${isTrash ? `
+                                <button onclick="restoreNote('${n.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 text-[11px] font-bold hover:bg-emerald-500 hover:text-white transition" title="Khôi phục">Khôi phục</button>
+                                <button onclick="deleteForever('${n.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-500/20" title="Xóa vĩnh viễn"><i class="fa-solid fa-trash text-xs"></i></button>
+                            ` : `
+                                <button onclick="toggleArchive('${n.id}')" class="p-1.5 rounded-lg hover:bg-black/10 opacity-75" title="${isArchive ? 'Bỏ lưu trữ' : 'Lưu trữ'}"><i class="fa-solid fa-box-archive text-xs"></i></button>
+                                <button onclick="openEditModal('${n.id}')" class="p-1.5 rounded-lg hover:bg-black/10 opacity-75" title="Chỉnh sửa"><i class="fa-solid fa-pen text-xs"></i></button>
+                                <button onclick="moveToTrash('${n.id}')" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-rose-600" title="Xóa"><i class="fa-regular fa-trash-can text-xs"></i></button>
+                            `}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function togglePin(id) {
+            const n = notes.find(x => x.id === id);
+            if (!n) return;
+            n.pinned = !n.pinned;
+            saveNotes();
+            renderNotes();
+            showToast(n.pinned ? 'Đã ghim ghi chú!' : 'Đã bỏ ghim.');
+        }
+        function toggleTask(noteId, taskId) {
+            const t = (notes.find(x => x.id === noteId)?.tasks || []).find(y => y.id === taskId);
+            if (!t) return;
+            t.done = !t.done;
+            saveNotes();
+            renderNotes();
+        }
+        function toggleArchive(id) {
+            const n = notes.find(x => x.id === id);
+            if (!n) return;
+            n.archived = !n.archived;
+            n.pinned = false;
+            saveNotes();
+            renderNotes();
+            showToast(n.archived ? 'Đã chuyển vào Lưu trữ.' : 'Đã bỏ lưu trữ.');
+        }
+        function moveToTrash(id) {
+            const n = notes.find(x => x.id === id);
+            if (!n) return;
+            n.trashed = true;
+            n.pinned = false;
+            saveNotes();
+            renderNotes();
+            showToast('Đã chuyển vào Thùng rác.');
+        }
+        function restoreNote(id) {
+            const n = notes.find(x => x.id === id);
+            if (!n) return;
+            n.trashed = false;
+            saveNotes();
+            renderNotes();
+            showToast('Đã khôi phục ghi chú!');
+        }
+        function deleteForever(id) {
+            notes = notes.filter(x => x.id !== id);
+            saveNotes();
+            renderNotes();
+            showToast('Đã xóa vĩnh viễn.');
+        }
+        function emptyTrash() {
+            notes = notes.filter(x => !x.trashed);
+            saveNotes();
+            renderNotes();
+            showToast('Đã dọn sạch thùng rác!');
+        }
+
+        /* =========================================================
+           8. DRAG & DROP
+           ========================================================= */
+        function handleDragStart(e, id) { draggedNoteId = id; e.currentTarget.classList.add('dragging'); }
+        function handleDragEnd(e) {
+            e.currentTarget.classList.remove('dragging');
+            document.querySelectorAll('.drop-zone-active').forEach(el => el.classList.remove('drop-zone-active'));
+        }
+        function handleZoneDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drop-zone-active'); }
+        function handleZoneDragLeave(e) { e.currentTarget.classList.remove('drop-zone-active'); }
+        function handleZoneDrop(e, isPinnedZone) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drop-zone-active');
+            const n = notes.find(x => x.id === draggedNoteId);
+            if (!n) return;
+            n.pinned = isPinnedZone;
+            saveNotes();
+            renderNotes();
+        }
+        function handleCardDrop(e, targetId) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!draggedNoteId || draggedNoteId === targetId) return;
+            const fi = notes.findIndex(x => x.id === draggedNoteId);
+            const ti = notes.findIndex(x => x.id === targetId);
+            if (fi < 0 || ti < 0) return;
+            const item = notes[fi];
+            item.pinned = notes[ti].pinned;
+            notes.splice(fi, 1);
+            notes.splice(notes.findIndex(x => x.id === targetId), 0, item);
+            saveNotes();
+            renderNotes();
+        }
+
+        /* =========================================================
+           9. EDIT MODAL
+           ========================================================= */
+        function openEditModal(id) {
+            const n = notes.find(x => x.id === id);
+            if (!n) return;
+            editingNoteId = id;
+            editDraft = JSON.parse(JSON.stringify(n));
+            document.getElementById('editTitle').value = editDraft.title || '';
+            document.getElementById('editContent').value = editDraft.content || '';
+            document.getElementById('editRedmineId').value = editDraft.redmine?.id || '';
+            document.getElementById('editRedmineStatus').value = editDraft.redmine?.status || 'New';
+            document.getElementById('editRedmineUrl').value = editDraft.redmine?.url || '';
+            document.getElementById('editReminder').value = editDraft.reminder || '';
+            document.getElementById('editModalCard').style.background = editDraft.color || NOTE_COLORS[0].bg;
+            document.getElementById('editImageWrap').classList.toggle('hidden', !editDraft.image);
+            if (editDraft.image) document.getElementById('editImagePreview').src = editDraft.image;
+            renderEditTasks(); renderEditTags(); renderEditCollabs(); renderEditColors();
+            document.getElementById('editModal').classList.remove('hidden');
+            document.getElementById('editModal').classList.add('flex');
+        }
+        function closeEditModal() {
+            document.getElementById('editModal').classList.add('hidden');
+            document.getElementById('editModal').classList.remove('flex');
+        }
+        function renderEditTasks() {
+            editDraft.tasks = editDraft.tasks || [];
+            document.getElementById('editTasksList').innerHTML = editDraft.tasks.map((t,i) => `
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" ${t.done?'checked':''} onchange="editDraft.tasks[${i}].done=this.checked" class="accent-teal-600">
+                    <input type="text" value="${escapeHtml(t.text)}" oninput="editDraft.tasks[${i}].text=this.value" class="flex-1 px-2 py-1 rounded-lg bg-white text-xs">
+                    <button type="button" onclick="editDraft.tasks.splice(${i},1);renderEditTasks()" class="text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            `).join('');
+        }
+        function addEditTask() { editDraft.tasks.push({ id: 'et-'+Date.now(), text:'', done:false }); renderEditTasks(); }
+        function renderEditTags() {
+            editDraft.tags = editDraft.tags || [];
+            document.getElementById('editTagChoices').innerHTML = tags.map(t => `
+                <button type="button" onclick="editDraft.tags=editDraft.tags.includes('${escapeHtml(t)}')?editDraft.tags.filter(x=>x!=='${escapeHtml(t)}'):[...editDraft.tags,'${escapeHtml(t)}'];renderEditTags()"
+                    class="px-2.5 py-1 rounded-full text-xs font-bold ${editDraft.tags.includes(t)?'bg-pink-500 text-white':'bg-white text-slate-700'}">#${escapeHtml(t)}</button>
+            `).join('');
+        }
+        function renderEditCollabs() {
+            editDraft.collaborators = editDraft.collaborators || [];
+            document.getElementById('editCollabChips').innerHTML = editDraft.collaborators.map((em,i) => `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white text-xs font-semibold">
+                    ${escapeHtml(em)} <button type="button" onclick="editDraft.collaborators.splice(${i},1);renderEditCollabs()" class="text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+                </span>
+            `).join('');
+        }
+        function addEditCollab() {
+            const inp = document.getElementById('editCollabInput');
+            const em = inp.value.trim().toLowerCase();
+            if (em && em.includes('@') && !editDraft.collaborators.includes(em)) { editDraft.collaborators.push(em); renderEditCollabs(); }
+            inp.value = '';
+        }
+        function renderEditColors() {
+            document.getElementById('editColorPicker').innerHTML = NOTE_COLORS.map(c => `
+                <button type="button" onclick="editDraft.color='${c.bg}';document.getElementById('editModalCard').style.background='${c.bg}'" class="w-6 h-6 rounded-full border-2 border-white shadow" style="background:${c.bg}"></button>
+            `).join('');
+        }
+        function handleEditImageUpload(e) {
+            const file = e.target.files[0]; if (!file) return;
+            const r = new FileReader();
+            r.onload = ev => { editDraft.image = ev.target.result; document.getElementById('editImagePreview').src = editDraft.image; document.getElementById('editImageWrap').classList.remove('hidden'); };
+            r.readAsDataURL(file);
+        }
+        function removeEditImage() { editDraft.image = ''; document.getElementById('editImageWrap').classList.add('hidden'); }
+        function saveEditNote() {
+            const idx = notes.findIndex(x => x.id === editingNoteId);
+            if (idx < 0) return;
+            const rmId = document.getElementById('editRedmineId').value.trim();
+            editDraft.title = document.getElementById('editTitle').value.trim();
+            editDraft.content = document.getElementById('editContent').value.trim();
+            editDraft.reminder = document.getElementById('editReminder').value;
+            editDraft.tasks = (editDraft.tasks || []).filter(t => t.text.trim() !== '');
+            editDraft.redmine = rmId ? { id: rmId.startsWith('#') ? rmId : '#' + rmId, status: document.getElementById('editRedmineStatus').value, url: document.getElementById('editRedmineUrl').value.trim() } : null;
+            notes[idx] = editDraft;
+            saveNotes();
+            renderNotes();
+            closeEditModal();
+            showToast('Đã cập nhật ghi chú!');
+        }
+        function trashNoteFromModal() { moveToTrash(editingNoteId); closeEditModal(); }
+
+        /* =========================================================
+           10. HELPERS
+           ========================================================= */
+        function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightboxModal').classList.remove('hidden'); document.getElementById('lightboxModal').classList.add('flex'); }
+        function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); document.getElementById('lightboxModal').classList.remove('flex'); }
+        function getAvatarColor(s) { let h = 0; for (let i = 0; i < (s||'').length; i++) h += s.charCodeAt(i); return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length]; }
+        function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+        let toastTimer = null;
+        function showToast(msg, type = 'success') {
+            const el = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').className = type === 'error' ? 'fa-solid fa-circle-exclamation text-rose-500 text-lg' : 'fa-solid fa-circle-check text-emerald-500 text-lg';
+            el.classList.remove('hidden'); el.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2600);
+        }
+    </script>
+</body>
+</html>
