@@ -478,8 +478,17 @@
                         </div>
 
                         <!-- Tags Builder -->
-                        <div id="newTagWrap" class="hidden bg-pink-500/10 rounded-xl p-3 space-y-2">
-                            <div class="text-xs font-bold">Gắn nhãn cho ghi chú:</div>
+                        <div id="newTagWrap" class="hidden bg-pink-500/10 rounded-xl p-3 space-y-2 border border-pink-300/60">
+                            <div class="flex items-center justify-between text-xs font-bold text-pink-800">
+                                <span><i class="fa-solid fa-tags mr-1"></i> Nhãn / Tag cho ghi chú</span>
+                                <span class="text-[11px] opacity-75">Nhập mới hoặc chọn nhanh bên dưới</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <input id="newTagInput" type="text" placeholder="Nhập tên tag mới rồi nhấn Enter..."
+                                    onkeydown="if(event.key==='Enter'){event.preventDefault();addNewTagFromInput();}"
+                                    class="flex-1 px-3 py-1.5 rounded-lg bg-white/95 text-xs text-slate-800 border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                                <button type="button" onclick="addNewTagFromInput()" class="px-3 py-1.5 rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold transition">+ Thêm tag</button>
+                            </div>
                             <div id="newTagChoices" class="flex flex-wrap gap-1.5"></div>
                         </div>
 
@@ -520,9 +529,9 @@
                                 <label class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center text-purple-600 cursor-pointer" title="Thêm hình ảnh">
                                     <i class="fa-regular fa-image text-sm"></i>
                                     <input type="file" accept="image/*" class="hidden" onchange="handleNewImageUpload(event)">
-                                </button>
-                                <button type="button" onclick="toggleSection('newTagWrap')" class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center text-pink-600" title="Gắn nhãn/tag">
-                                    <i class="fa-solid fa-tag text-sm"></i>
+                                <button type="button" onclick="toggleSection('newTagWrap')" class="px-2.5 h-8 rounded-full bg-pink-500/15 hover:bg-pink-500/25 flex items-center justify-center gap-1 text-pink-700 font-bold text-xs transition" title="Gắn nhãn/tag">
+                                    <i class="fa-solid fa-tag text-xs"></i>
+                                    <span>Tag</span>
                                 </button>
                             </div>
                             <div class="flex items-center gap-2">
@@ -677,8 +686,14 @@
                 </div>
 
                 <!-- Tags -->
-                <div class="bg-white/60 rounded-2xl p-3">
-                    <div class="text-xs font-bold mb-2"><i class="fa-solid fa-tags text-pink-500 mr-1"></i> Nhãn</div>
+                <div class="bg-white/75 rounded-2xl p-3 space-y-2 border border-pink-200">
+                    <div class="text-xs font-bold text-pink-700"><i class="fa-solid fa-tags mr-1"></i> Nhãn / Tag</div>
+                    <div class="flex gap-2">
+                        <input id="editTagInput" type="text" placeholder="Nhập tag mới rồi nhấn Enter..."
+                            onkeydown="if(event.key==='Enter'){event.preventDefault();addEditTagFromInput();}"
+                            class="flex-1 px-3 py-1.5 rounded-lg bg-white text-xs border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                        <button type="button" onclick="addEditTagFromInput()" class="px-3 py-1.5 rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold">+ Thêm tag</button>
+                    </div>
                     <div id="editTagChoices" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
@@ -1229,6 +1244,22 @@
             newDraft.tags = newDraft.tags.includes(t) ? newDraft.tags.filter(x => x !== t) : [...newDraft.tags, t];
             renderNewTagChoices();
         }
+        function addNewTagFromInput() {
+            const inp = document.getElementById('newTagInput');
+            const val = inp.value.trim();
+            if (!val) return;
+            if (!tags.includes(val)) {
+                tags.push(val);
+                localStorage.setItem(KEYS.TAGS, JSON.stringify(tags));
+                renderSidebarLabels();
+            }
+            if (!newDraft.tags.includes(val)) {
+                newDraft.tags.push(val);
+            }
+            inp.value = '';
+            renderNewTagChoices();
+            showToast(`Đã gắn tag #${val}`);
+        }
         function addNewCollab() {
             const inp = document.getElementById('newCollabInput');
             const email = inp.value.trim().toLowerCase();
@@ -1428,8 +1459,30 @@
 
                     <div class="flex flex-wrap gap-1.5">
                         ${n.reminder ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold"><i class="fa-regular fa-clock mr-1"></i>${n.reminder.replace('T',' ')}</span>` : ''}
-                        ${(n.tags||[]).map(t => `<span onclick="switchView('label:${escapeHtml(t)}')" class="cursor-pointer px-2 py-0.5 rounded-full bg-white/75 hover:bg-pink-500 hover:text-white text-[10px] font-bold text-pink-700 transition">#${escapeHtml(t)}</span>`).join('')}
+                        ${(n.tags||[]).map(t => `
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/85 text-[10px] font-bold text-pink-700 border border-pink-200 shadow-sm">
+                                <span onclick="switchView('label:${escapeHtml(t)}')" class="cursor-pointer hover:underline">#${escapeHtml(t)}</span>
+                                ${!isTrash ? `<button type="button" onclick="event.stopPropagation();removeTagFromNote('${n.id}','${escapeHtml(t)}')" class="hover:text-rose-600 leading-none" title="Gỡ nhãn">×</button>` : ''}
+                            </span>
+                        `).join('')}
                     </div>
+
+                    ${!isTrash ? `
+                        <div id="inlineTagBox-${n.id}" class="hidden bg-white/90 rounded-xl p-2 space-y-1.5 border border-pink-300 shadow-inner" onclick="event.stopPropagation()">
+                            <div class="flex gap-1.5">
+                                <input id="inlineTagInput-${n.id}" type="text" placeholder="Nhập tag mới..."
+                                    onkeydown="if(event.key==='Enter'){event.preventDefault();addInlineTag('${n.id}');}"
+                                    class="flex-1 px-2 py-1 rounded-lg bg-white text-[11px] text-slate-800 border border-pink-200 focus:outline-none focus:ring-1 focus:ring-pink-400">
+                                <button type="button" onclick="addInlineTag('${n.id}')" class="px-2 py-1 rounded-lg bg-pink-500 text-white text-[11px] font-bold hover:bg-pink-600">Thêm</button>
+                            </div>
+                            <div class="flex flex-wrap gap-1">
+                                ${tags.map(t => {
+                                    const active = (n.tags || []).includes(t);
+                                    return `<button type="button" onclick="toggleTagOnNote('${n.id}','${escapeHtml(t)}')" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold transition ${active ? 'bg-pink-500 text-white' : 'bg-pink-50 text-pink-700 hover:bg-pink-100'}">#${escapeHtml(t)}</button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
 
                     <div class="flex items-center justify-between pt-2 border-t border-black/10">
                         <div class="flex -space-x-1.5">
@@ -1440,6 +1493,9 @@
                                 <button onclick="restoreNote('${n.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 text-[11px] font-bold hover:bg-emerald-500 hover:text-white transition" title="Khôi phục">Khôi phục</button>
                                 <button onclick="deleteForever('${n.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-500/20" title="Xóa vĩnh viễn"><i class="fa-solid fa-trash text-xs"></i></button>
                             ` : `
+                                <button type="button" onclick="toggleInlineTagBox('${n.id}')" class="px-2 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500 hover:text-white text-pink-700 text-[11px] font-bold flex items-center gap-1 transition mr-0.5" title="Thêm / chọn Tag">
+                                    <i class="fa-solid fa-tag text-[10px]"></i><span>Tag</span>
+                                </button>
                                 <button onclick="toggleArchive('${n.id}')" class="p-1.5 rounded-lg hover:bg-black/10 opacity-75" title="${isArchive ? 'Bỏ lưu trữ' : 'Lưu trữ'}"><i class="fa-solid fa-box-archive text-xs"></i></button>
                                 <button onclick="openEditModal('${n.id}')" class="p-1.5 rounded-lg hover:bg-black/10 opacity-75" title="Chỉnh sửa"><i class="fa-solid fa-pen text-xs"></i></button>
                                 <button onclick="moveToTrash('${n.id}')" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-rose-600" title="Xóa"><i class="fa-regular fa-trash-can text-xs"></i></button>
@@ -1448,6 +1504,49 @@
                     </div>
                 </article>
             `;
+        }
+
+        function toggleInlineTagBox(noteId) {
+            const box = document.getElementById(`inlineTagBox-${noteId}`);
+            if (!box) return;
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                const inp = document.getElementById(`inlineTagInput-${noteId}`);
+                if (inp) inp.focus();
+            }
+        }
+        function addInlineTag(noteId) {
+            const inp = document.getElementById(`inlineTagInput-${noteId}`);
+            const val = inp ? inp.value.trim() : '';
+            if (!val) return;
+            if (!tags.includes(val)) {
+                tags.push(val);
+                localStorage.setItem(KEYS.TAGS, JSON.stringify(tags));
+                renderSidebarLabels();
+            }
+            const n = notes.find(x => x.id === noteId);
+            if (!n) return;
+            n.tags = n.tags || [];
+            if (!n.tags.includes(val)) n.tags.push(val);
+            saveNotes();
+            renderNotes();
+            showToast(`Đã gắn tag #${val}`);
+        }
+        function toggleTagOnNote(noteId, tagName) {
+            const n = notes.find(x => x.id === noteId);
+            if (!n) return;
+            n.tags = n.tags || [];
+            n.tags = n.tags.includes(tagName) ? n.tags.filter(t => t !== tagName) : [...n.tags, tagName];
+            saveNotes();
+            renderNotes();
+        }
+        function removeTagFromNote(noteId, tagName) {
+            const n = notes.find(x => x.id === noteId);
+            if (!n) return;
+            n.tags = (n.tags || []).filter(t => t !== tagName);
+            saveNotes();
+            renderNotes();
+            showToast(`Đã gỡ tag #${tagName}`);
         }
 
         function togglePin(id) {
@@ -1580,6 +1679,20 @@
                 <button type="button" onclick="editDraft.tags=editDraft.tags.includes('${escapeHtml(t)}')?editDraft.tags.filter(x=>x!=='${escapeHtml(t)}'):[...editDraft.tags,'${escapeHtml(t)}'];renderEditTags()"
                     class="px-2.5 py-1 rounded-full text-xs font-bold ${editDraft.tags.includes(t)?'bg-pink-500 text-white':'bg-white text-slate-700'}">#${escapeHtml(t)}</button>
             `).join('');
+        }
+        function addEditTagFromInput() {
+            const inp = document.getElementById('editTagInput');
+            const val = inp.value.trim();
+            if (!val) return;
+            if (!tags.includes(val)) {
+                tags.push(val);
+                localStorage.setItem(KEYS.TAGS, JSON.stringify(tags));
+                renderSidebarLabels();
+            }
+            editDraft.tags = editDraft.tags || [];
+            if (!editDraft.tags.includes(val)) editDraft.tags.push(val);
+            inp.value = '';
+            renderEditTags();
         }
         function renderEditCollabs() {
             editDraft.collaborators = editDraft.collaborators || [];
